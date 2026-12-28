@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071a2d">
+  <title>Global Pilgrim Bank | Administration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <section id="coverView" class="cover">
+    <div class="cover-glow"></div>
+    <div class="cover-content">
+      <div class="brand-mark">GP</div>
+      <p class="eyebrow">ADEGAN GLOBAL ENTERPRISE</p>
+      <h1>GLOBAL PILGRIM <span>BANK</span></h1>
+      <p class="cover-lead">One connected administration platform for customer records, account operations, service monitoring and financial controls.</p>
+      <div class="cover-pills"><span>Customer services</span><span>Account management</span><span>Operations control</span></div>
+      <button id="enterPlatform" class="btn btn-primary btn-large">Enter Platform <span>→</span></button>
+      <p class="cover-note">Administration workspace · Secure server sign-in required</p>
+    </div>
+    <footer>Global Pilgrim Bank · Founder: Olawale Abdul-Ganiyu Adeshina</footer>
+  </section>
+
+  <section id="loginView" class="login-wrap hidden">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark small">GP</div>
+      <p class="eyebrow">ADMINISTRATION ACCESS</p>
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in with credentials configured on your server.</p>
+      <label>Username<input id="username" name="username" autocomplete="username" required></label>
+      <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary full" type="submit">Sign in</button>
+      <p id="loginError" class="error" role="alert"></p>
+      <button type="button" id="backToCover" class="link-button">Back to cover page</button>
+    </form>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="brand-mark tiny">GP</div><div><b>GLOBAL PILGRIM</b><small>BANK ADMIN</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="accounts"><span>▣</span> Accounts</button>
+        <button class="nav-item" data-page="transactions"><span>⇄</span> Transactions</button>
+        <button class="nav-item" data-page="business"><span>▤</span> Business banking</button>
+        <button class="nav-item" data-page="customers"><span>♙</span> Customers</button>
+        <button class="nav-item" data-page="payroll"><span>▥</span> Payroll & departments</button>
+        <button class="nav-item" data-page="security"><span>⬡</span> Security</button>
+        <button class="nav-item" data-page="terminal"><span>⌁</span> Trading terminal</button>
+        <button class="nav-item" data-page="integrations"><span>⌘</span> Integrations</button>
+        <button class="nav-item" data-page="networks"><span>◎</span> Networks</button>
+        <button class="nav-item" data-page="support"><span>✉</span> Support inbox</button>
+        <button class="nav-item" data-page="reports"><span>▧</span> Reports</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="server-indicator"><i></i><span id="serverStatus">Checking server…</span></div>
+        <button id="logoutBtn" class="nav-item logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobileMenu" class="icon-button" aria-label="Open menu">☰</button>
+        <div><p class="eyebrow" id="pageEyebrow">ADMINISTRATION</p><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="live-chip"><i></i> Connected workspace</span><div class="avatar">GP</div><span class="admin-label" id="adminLabel">Administrator</span></div>
+      </header>
+      <div class="content-area">
+        <div id="notice" class="notice hidden" role="status"></div>
+        <section id="page-overview" class="page active">
+          <div class="welcome-row"><div><h2>Operations overview</h2><p class="muted">Monitor records and operational activity in one place.</p></div><button class="btn btn-outline" data-action="refresh">↻ Refresh data</button></div>
+          <div class="stat-grid" id="statsGrid">
+            <article class="stat-card"><span>Customers</span><strong id="statCustomers">0</strong><small>Registered profiles</small></article>
+            <article class="stat-card"><span>Accounts</span><strong id="statAccounts">0</strong><small>All account records</small></article>
+            <article class="stat-card"><span>Pending requests</span><strong id="statPending">0</strong><small>Awaiting review</small></article>
+            <article class="stat-card"><span>Transactions</span><strong id="statTransactions">0</strong><small>Recorded requests</small></article>
+          </div>
+          <div class="two-col">
+            <article class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p class="muted">Latest recorded system events</p></div><button class="text-button" data-page="security">View audit log →</button></div><div id="recentActivity" class="activity-list"></div></article>
+            <article class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p class="muted">Common administration tasks</p></div></div><div class="quick-grid"><button data-page="customers">＋ New customer</button><button data-page="accounts">＋ Open account</button><button data-page="transactions">＋ Record transaction</button><button data-page="reports">▤ Generate report</button></div><div class="callout">Financial operations created here are requests for review. This workspace does not independently move funds.</div></article>
+          </div>
+        </section>
+
+        <section id="page-customers" class="page">
+          <div class="section-toolbar"><div><h2>Customer directory</h2><p class="muted">Create, search, view and update customer records.</p></div><button class="btn btn-primary" data-modal="customerModal">＋ New customer</button></div>
+          <div class="panel"><div class="table-tools"><input id="customerSearch" placeholder="Search name, email, phone or customer ID"><select id="customerStatusFilter"><option value="">All statuses</option><option>Pending</option><option>Active</option><option>Suspended</option><option>Closed</option></select></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Customer ID</th><th>Contact</th><th>Account type</th><th>Status</th><th>Actions</th></tr></thead><tbody id="customersTable"></tbody></table></div></div>
+        </section>
+
+        <section id="page-accounts" class="page">
+          <div class="section-toolbar"><div><h2>Account management</h2><p class="muted">Open account records and manage their administrative status.</p></div><button class="btn btn-primary" data-modal="accountModal">＋ Open account</button></div>
+          <div class="panel"><div class="table-tools"><input id="accountSearch" placeholder="Search account number, name or customer ID"><select id="accountStatusFilter"><option value="">All statuses</option><option>Pending</option><option>Active</option><option>Suspended</option><option>Closed</option></select></div><div class="table-wrap"><table><thead><tr><th>Account number</th><th>Customer</th><th>Type</th><th>Currency</th><th>Status</th><th>Opened</th><th>Actions</th></tr></thead><tbody id="accountsTable"></tbody></table></div></div>
+        </section>
+
+        <section id="page-transactions" class="page">
+          <div class="section-toolbar"><div><h2>Transaction operations</h2><p class="muted">Record and review payment instructions and transaction requests.</p></div><button class="btn btn-primary" data-modal="transactionModal">＋ New request</button></div>
+          <div class="panel"><div class="table-tools"><input id="transactionSearch" placeholder="Search reference, sender or recipient"><select id="transactionStatusFilter"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option></select></div><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Type</th><th>From / To</th><th>Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="transactionsTable"></tbody></table></div></div>
+        </section>
+
+        <section id="page-business" class="page">
+          <div class="section-toolbar"><div><h2>Business banking</h2><p class="muted">Business and merchant customer records.</p></div><button class="btn btn-primary" data-modal="businessModal">＋ Add business</button></div>
+          <div class="panel"><div class="table-tools"><input id="businessSearch" placeholder="Search business name or contact"></div><div class="table-wrap"><table><thead><tr><th>Business</th><th>Registration ID</th><th>Contact</th><th>Service type</th><th>Status</th><th>Actions</th></tr></thead><tbody id="businessTable"></tbody></table></div></div>
+        </section>
+
+        <section id="page-payroll" class="page">
+          <div class="section-toolbar"><div><h2>Payroll & departments</h2><p class="muted">Maintain employee lists and prepare payment batches for approval.</p></div><button class="btn btn-primary" data-modal="employeeModal">＋ Add employee</button></div>
+          <div class="panel"><div class="table-tools"><input id="employeeSearch" placeholder="Search employee, phone or email"><button class="btn btn-outline" id="batchPayroll">Prepare batch request</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Department</th><th>Position</th><th>Bank / Account</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="employeesTable"></tbody></table></div></div>
+          <div class="panel sub-panel"><h3>Department management</h3><form id="departmentForm" class="inline-form"><input name="name" placeholder="New department name" required><button class="btn btn-outline">Add department</button></form><div id="departmentList" class="tag-list"></div></div>
+        </section>
+
+        <section id="page-security" class="page">
+          <div class="section-toolbar"><div><h2>Security & administration</h2><p class="muted">Review access events and administrative changes.</p></div><button class="btn btn-outline" data-action="refresh">↻ Refresh log</button></div>
+          <div class="stat-grid compact"><article class="stat-card"><span>Authentication</span><strong class="small-value">Server-side</strong><small>HttpOnly session cookie</small></article><article class="stat-card"><span>Access control</span><strong class="small-value">Admin</strong><small>Protected API routes</small></article><article class="stat-card"><span>Audit events</span><strong id="auditCount">0</strong><small>Recorded actions</small></article></div>
+          <div class="panel"><div class="panel-head"><h3>Audit trail</h3><button class="btn btn-outline" id="exportAudit">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Event</th><th>Actor</th><th>Details</th></tr></thead><tbody id="auditTable"></tbody></table></div></div>
+        </section>
+
+        <section id="page-terminal" class="page">
+          <div class="section-toolbar"><div><h2>Trading terminal</h2><p class="muted">Market watch and trade-request records.</p></div><span class="status-pill pending">Market data provider not connected</span></div>
+          <div class="stat-grid"><article class="stat-card"><span>EUR / USD</span><strong>Provider required</strong><small>No live quote loaded</small></article><article class="stat-card"><span>GBP / USD</span><strong>Provider required</strong><small>No live quote loaded</small></article><article class="stat-card"><span>BTC / USD</span><strong>Provider required</strong><small>No live quote loaded</small></article><article class="stat-card"><span>Gold / USD</span><strong>Provider required</strong><small>No live quote loaded</small></article></div>
+          <div class="panel"><h3>Create trade request</h3><form id="tradeForm" class="form-grid"><label>Instrument<input name="instrument" placeholder="e.g. EUR/USD" required></label><label>Side<select name="side"><option>Buy</option><option>Sell</option></select></label><label>Quantity<input name="quantity" type="number" min="0.0001" step="0.0001" required></label><label>Order type<select name="orderType"><option>Market request</option><option>Limit request</option><option>Stop request</option></select></label><div class="form-actions"><button class="btn btn-primary">Save trade request</button></div></form><p class="muted">This records an internal request only; it does not place a live market order.</p><div id="tradeList"></div></div>
+        </section>
+
+        <section id="page-integrations" class="page">
+          <div class="section-toolbar"><div><h2>Integrations</h2><p class="muted">Register providers and track connection readiness.</p></div><button class="btn btn-primary" data-modal="integrationModal">＋ Add integration</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Provider</th><th>Category</th><th>Environment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="integrationsTable"></tbody></table></div></div>
+          <div class="callout warning">Never enter API secrets into this browser page. Store credentials on the server in environment variables or a secrets manager.</div>
+        </section>
+
+        <section id="page-networks" class="page">
+          <div class="section-toolbar"><div><h2>Networks & directory</h2><p class="muted">Maintain reference entries for banks, providers and payment networks.</p></div><button class="btn btn-primary" data-modal="networkModal">＋ Add network entry</button></div>
+          <div class="panel"><div class="table-tools"><input id="networkSearch" placeholder="Search bank or network"></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Category</th><th>Country</th><th>Website / Reference</th><th>Actions</th></tr></thead><tbody id="networksTable"></tbody></table></div></div>
+          <div class="callout">A directory entry does not create a bank connection. Only authorized provider APIs and approved network access can process payments.</div>
+        </section>
+
+        <section id="page-support" class="page">
+          <div class="section-toolbar"><div><h2>Support inbox</h2><p class="muted">Review customer messages and record replies.</p></div></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Message</th><th>Date</th><th>Status</th><th>Reply</th></tr></thead><tbody id="supportTable"></tbody></table></div></div>
+        </section>
+
+        <section id="page-reports" class="page">
+          <div class="section-toolbar"><div><h2>Reports & exports</h2><p class="muted">Download current administrative records.</p></div></div>
+          <div class="report-grid"><button data-export="customers">Customer report <span>CSV ↓</span></button><button data-export="accounts">Account report <span>CSV ↓</span></button><button data-export="transactions">Transaction report <span>CSV ↓</span></button><button data-export="employees">Payroll report <span>CSV ↓</span></button><button data-export="audit">Security audit <span>CSV ↓</span></button><button data-export="businesses">Business report <span>CSV ↓</span></button></div>
+        </section>
+
+        <section id="page-settings" class="page">
+          <div class="section-toolbar"><div><h2>Platform settings</h2><p class="muted">Manage visible organization and notification preferences.</p></div></div>
+          <div class="panel"><form id="settingsForm" class="form-grid"><label>Organization name<input name="bankName"></label><label>Platform email<input name="supportEmail" type="email"></label><label>Customer care phone<input name="supportPhone"></label><label>Default currency<select name="currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></label><label class="check-label"><input name="emailAlerts" type="checkbox"> Enable email notification preference</label><label class="check-label"><input name="smsAlerts" type="checkbox"> Enable SMS notification preference</label><div class="form-actions"><button class="btn btn-primary">Save settings</button></div></form></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="customerModal" class="modal"><form id="customerForm" method="dialog"><div class="modal-head"><h3 id="customerModalTitle">Create customer</h3><button type="button" class="close-modal">×</button></div><input type="hidden" name="id"><div class="form-grid"><label>First name<input name="firstName" required></label><label>Last name<input name="lastName" required></label><label>Email<input name="email" type="email"></label><label>Phone<input name="phone"></label><label>Nationality<input name="nationality" value="Nigerian"></label><label>City<input name="city"></label><label>Account type<select name="accountType"><option>Personal</option><option>Business</option><option>Merchant</option></select></label><label>Status<select name="status"><option>Pending</option><option>Active</option><option>Suspended</option><option>Closed</option></select></label><label class="span-2">Address<input name="address"></label></div><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary" type="submit">Save customer</button></div></form></dialog>
+
+  <dialog id="accountModal" class="modal"><form id="accountForm" method="dialog"><div class="modal-head"><h3>Open account</h3><button type="button" class="close-modal">×</button></div><div class="form-grid"><label>Customer<select name="customerId" id="accountCustomer" required></select></label><label>Account type<select name="type"><option>Personal</option><option>Savings</option><option>Current</option><option>Business</option><option>Merchant</option></select></label><label>Currency<select name="currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></label><label>Status<select name="status"><option>Pending</option><option>Active</option></select></label></div><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary">Create account</button></div></form></dialog>
+
+  <dialog id="transactionModal" class="modal"><form id="transactionForm" method="dialog"><div class="modal-head"><h3>Record transaction request</h3><button type="button" class="close-modal">×</button></div><div class="form-grid"><label>Request type<select name="type"><option>Transfer</option><option>Deposit</option><option>Withdrawal</option><option>Bill payment</option><option>Adjustment review</option></select></label><label>Sender / source<input name="sender" required></label><label>Recipient / destination<input name="recipient" required></label><label>Amount<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Currency<select name="currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option></select></label><label>Notes<input name="notes"></label></div><div class="callout warning">Saving creates a pending instruction only. It does not debit or credit a real account.</div><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary">Save request</button></div></form></dialog>
+
+  <dialog id="businessModal" class="modal"><form id="businessForm" method="dialog"><div class="modal-head"><h3>Add business</h3><button type="button" class="close-modal">×</button></div><div class="form-grid"><label>Business name<input name="name" required></label><label>Registration ID<input name="registrationId"></label><label>Contact email<input name="email" type="email"></label><label>Phone<input name="phone"></label><label>Service type<select name="type"><option>Business banking</option><option>Merchant</option><option>Corporate</option></select></label><label>Status<select name="status"><option>Pending</option><option>Active</option></select></label></div><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary">Save business</button></div></form></dialog>
+
+  <dialog id="employeeModal" class="modal"><form id="employeeForm" method="dialog"><div class="modal-head"><h3>Add employee / beneficiary</h3><button type="button" class="close-modal">×</button></div><div class="form-grid"><label>Full name<input name="name" required></label><label>Department<input name="department" list="departments" required><datalist id="departments"></datalist></label><label>Position<input name="position"></label><label>Bank name<input name="bankName"></label><label>Account number<input name="accountNumber" inputmode="numeric"></label><label>Amount<input name="amount" type="number" min="0" step="0.01"></label><label>Phone<input name="phone"></label><label>Email<input name="email" type="email"></label></div><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary">Save employee</button></div></form></dialog>
+
+  <dialog id="integrationModal" class="modal"><form id="integrationForm" method="dialog"><div class="modal-head"><h3>Register integration</h3><button type="button" class="close-modal">×</button></div><div class="form-grid"><label>Provider name<input name="name" required></label><label>Category<select name="category"><option>Payment gateway</option><option>Bank API</option><option>SMS</option><option>Email</option><option>Market data</option><option>KYC provider</option></select></label><label>Environment<select name="environment"><option>Not configured</option><option>Sandbox</option><option>Production pending</option></select></label><label>Status<select name="status"><option>Not connected</option><option>Testing</option><option>Pending approval</option></select></label></div><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary">Save integration</button></div></form></dialog>
+
+  <dialog id="networkModal" class="modal"><form id="networkForm" method="dialog"><div class="modal-head"><h3>Add network directory entry</h3><button type="button" class="close-modal">×</button></div><div class="form-grid"><label>Name<input name="name" required></label><label>Category<select name="category"><option>Commercial bank</option><option>Microfinance bank</option><option>Central bank</option><option>Payment network</option><option>Service provider</option></select></label><label>Country<input name="country" value="Nigeria"></label><label>Website / reference<input name="reference"></label></div><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary">Save entry</button></div></form></dialog>
+
+  <dialog id="replyModal" class="modal"><form id="replyForm" method="dialog"><div class="modal-head"><h3>Reply to customer</h3><button type="button" class="close-modal">×</button></div><input type="hidden" name="id"><label>Reply<textarea name="reply" rows="5" required></textarea></label><div class="modal-actions"><button type="button" class="btn btn-outline close-modal">Cancel</button><button class="btn btn-primary">Save reply</button></div></form></dialog>
+</body>
+</html>
