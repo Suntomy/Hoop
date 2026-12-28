@@ -15,7 +15,16 @@ async function api(path, options={}) {
 function notice(message, error=false) {
   const el=$("#notice"); el.textContent=message; el.classList.remove("hidden","error-notice");
   if(error) el.classList.add("error-notice");
-  clearTimeout(notice.timer); notice.timer=setTimeout(()=>el.classList.add("hidden"),5000);
+  clearTimeout(notice.timer); 
+notice.timer=setTimeout(()=>el.classList.add("hidden"),5000);
+}
+{
+   # Copy this file to .env and set your own strong private values.
+ADMIN_USERNAME=change-this-admin-name
+ADMIN_PASSWORD=use-a-unique-password-at-least-14-characters
+SESSION_SECRET=replace-with-at-least-32-random-characters
+HOST=127.0.0.1
+PORT=3000
 }
 function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function money(v,c="NGN"){try{return new Intl.NumberFormat("en-NG",{style:"currency",currency:c,maximumFractionDigits:2}).format(Number(v)||0)}catch{return `${c} ${Number(v)||0}`}}
