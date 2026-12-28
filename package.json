@@ -8,6 +8,14 @@
     "start": "node server.js",
     "check": "node --check server.js"
   },
+  {
+  # Copy this file to .env and set your own strong private values.
+ADMIN_USERNAME=change-this-ADMIN-name
+ADMIN_PASSWORD=use-a-unique-password-at-least-14-characters
+SESSION_SECRET=replace-with-at-least-32-random-characters
+HOST=127.0.0.1
+PORT=3000
+}
   "engines": {
     "node": ">=18"
   }
